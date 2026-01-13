@@ -17,9 +17,15 @@
     #include <sys/socket.h>
     #include <netinet/in.h>
     #include <arpa/inet.h>
+    #include <sys/select.h>
+    #include <sys/time.h>
     #define SOCKET_T int
     #define CLOSE_SOCKET(s) close(s)
     #define SOCKET_ERROR_VAL -1
+    #define INVALID_SOCKET -1
+    #ifndef max
+        #define max(a,b) ((a) > (b) ? (a) : (b))
+    #endif
 #endif
 
 static inline SOCKET_T tcp_socket_create(void) {
